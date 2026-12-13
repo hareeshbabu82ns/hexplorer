@@ -9,6 +9,7 @@ import {
   Server,
   Settings,
   SquareTerminal,
+  Workflow,
 } from "lucide-react";
 
 export interface AppNavItem {
@@ -67,6 +68,13 @@ export const NAV_ITEMS: AppNavItem[] = [
     icon: SquareTerminal,
     group: "Storage",
     description: "Run scripts on SSH servers, fleet health",
+  },
+  {
+    title: "Flows",
+    href: "/flows",
+    icon: Workflow,
+    group: "Storage",
+    description: "Visual automations: scripts, code, HTTP, logic & tests",
   },
   { title: "Backups", href: "/backups", icon: Archive, group: "Storage", description: "rsync backup jobs" },
   {

@@ -71,6 +71,8 @@ export interface StartRunInput {
   sudoPassword?: string | null;
   timeoutSec?: number;
   concurrency?: number;
+  /** command is already final: skip {{ }} template rendering (used by Flows) */
+  raw?: boolean;
 }
 
 const MAX_LIVE_BYTES = 4 * 1024 * 1024;
@@ -212,7 +214,9 @@ async function runTarget(run: LiveRun, t: TargetRun, remote: RemoteDoc | null, i
     if (run.cancelled) return finishTarget(t, "cancelled", null);
     let script: string;
     try {
-      script = renderTemplate(input.command, { params: input.params, sel, item, target: info });
+      script = input.raw
+        ? input.command
+        : renderTemplate(input.command, { params: input.params, sel, item, target: info });
     } catch (e: any) {
       push(t, "e", `${e.message}\n`);
       return finishTarget(t, "failed", -1);

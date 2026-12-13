@@ -5,6 +5,8 @@ import { getCookieCache, getSessionCookie } from "better-auth/cookies";
 const PUBLIC = [
   /^\/login(\/|$)/,
   /^\/api\/auth\//,
+  // flow webhooks authenticate with the flow's own token
+  /^\/api\/flows\/hook\//,
   /^\/manifest\.webmanifest$/,
   /^\/sw\.js$/,
   /^\/offline$/,
