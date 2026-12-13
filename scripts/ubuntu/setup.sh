@@ -24,7 +24,7 @@ fi
 
 echo "==> Installing sshfs, fuse3, sshpass, smbclient, cifs-utils, rsync"
 apt-get update -qq
-apt-get install -y -qq sshfs fuse3 openssh-client sshpass smbclient cifs-utils rsync
+apt-get install -y -qq sshfs fuse3 openssh-client sshpass smbclient cifs-utils rsync ffmpeg
 
 if [[ "$APP_USER" != "root" ]]; then
   echo "==> Allowing $APP_USER to mount/umount cifs shares without a password (sudoers)"

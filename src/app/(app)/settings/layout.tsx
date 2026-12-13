@@ -22,6 +22,10 @@ const sidebarNavItems = [
     href: "/settings/appearance",
   },
   {
+    title: "AI",
+    href: "/settings/ai",
+  },
+  {
     title: "Extras",
     href: "/settings/extras",
   },

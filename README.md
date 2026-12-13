@@ -31,6 +31,8 @@ browse and de-duplicate files — even while the folders are offline.
   (ignores `(1)`, `- Copy`, `Copy of`…), name only, or identical content (SHA-1
   of same-size candidates). Auto-select all-but oldest/newest/shortest-path,
   bulk or single delete.
+- **Organize** (`/organize`): sort a folder (optionally with all sub folders)
+  with AI — or lay it out for media servers. See [Organize](#organize-ai-file-organizer) below.
 - **DB Management** (`/db-management`): admin tool for one or more MongoDB
   servers: saved connections (URIs encrypted at rest, never sent to the
   browser) plus the built-in *App database*; databases, collections (capped,
@@ -143,6 +145,57 @@ git tag -a v1.0.0 -m "tag instructions"
 git tag -a v1 -m "tag instructions"
 git push origin --tags
 ```
+
+## Organize (AI file organizer)
+
+`/organize` analyses every file below a folder, proposes a new location for each,
+and moves nothing until you review and **Apply** the plan.
+
+- **Modes**
+  - *AI categories* – tags, category, description and an optional new name per
+    file; destination from a template such as `{category}/{year}/{name}`
+    (tokens: `{category} {subcategory} {type} {year} {month} {day} {date} {tag}
+    {name} {stem} {ext} {dir}`). Change the template and **Re-plan** without
+    re-running the models.
+  - *Jellyfin* – `Movies/Title (Year)/Title (Year).ext`,
+    `Shows/Series (Year)/Season 01/Series S01E02.ext`, `Music/Artist/Album/NN - Title.ext`.
+  - *Emby* – same, with `TV Shows/Series/Season 1/Series - S01E02.ext`.
+  - *Immich* – photos and videos by capture date (`YYYY/YYYY-MM-DD/`), from EXIF,
+    video metadata, the file name, then the modified time. Use the target as an
+    Immich external library.
+  Media names come from the file name (S01E02, 1x02, `Season 1/E03`, release
+  tags stripped), embedded tags (ffprobe), and — when still ambiguous — the chat
+  model. Subtitles, `.nfo`, posters and sidecars with the same name move along.
+  To steer it: before a run, say the videos are *Movies* or *TV episodes*, add a
+  hint for the AI ("episodes of Dark (2017)"), or have the AI check every file.
+  In the review, open any file to set type, title, year, season, episode (or
+  artist / album / track) or ask the AI again with a hint; or narrow the list
+  with the filter / search and fix all matching files at once — set the series
+  and season, number episodes in file name order, or re-ask the AI. Fixes are
+  remembered for later runs on the same files.
+- **AI providers** (Settings → AI) – any number of OpenAI compatible servers
+  (Ollama, OpenAI, OpenRouter, LM Studio, vLLM, LocalAI, speaches…), each with
+  several models tagged as *tagging*, *vision* and/or *speech to text*. Models
+  can be discovered from the server and tested in place; defaults per role, and
+  each run can pick other models. API keys are stored encrypted with `APP_SECRET`.
+- **Vision** – images, and 3 frames from each video, go to the vision model.
+- **Transcription** – audio/video audio is extracted with ffmpeg (mono 16 kHz, in
+  20 min parts) and sent to `/audio/transcriptions`; transcripts feed the tagging
+  and can be saved as `.srt` subtitles.
+- **Docling OCR** – optional [docling-serve](https://github.com/docling-project/docling-serve)
+  URL (with API key, OCR engine and languages) to turn PDFs, Office files and
+  scans into text for tagging; the text can be saved as `.md` next to the file.
+- **Outputs on apply** – `.srt`, `.xmp` sidecars (tags, description, date —
+  read by Immich, digiKam, Lightroom), `.ai.json` with all results. Existing
+  sidecars are never overwritten. Emptied source folders are removed and the
+  folder is rescanned.
+- **AI index** – results are cached per file (reused while size/mtime are
+  unchanged) and searchable by tag, category, description, transcript or OCR text.
+
+Works on local and mounted data folders (direct SSH/SMB folders can't be
+reorganized). Needs `ffmpeg`/`ffprobe` on the server for video frames,
+transcription, media tags and HEIC/RAW images (included in the Docker image and
+`scripts/ubuntu/setup.sh`).
 
 ## Commands (remote script runner)
 

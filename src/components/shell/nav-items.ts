@@ -8,6 +8,7 @@ import {
   LucideIcon,
   Server,
   Settings,
+  Sparkles,
   SquareTerminal,
   Workflow,
 } from "lucide-react";
@@ -46,6 +47,13 @@ export const NAV_ITEMS: AppNavItem[] = [
     group: "Workspace",
     primary: true,
     description: "Find and reclaim wasted space",
+  },
+  {
+    title: "Organize",
+    href: "/organize",
+    icon: Sparkles,
+    group: "Workspace",
+    description: "AI tagging, transcripts, OCR; Jellyfin / Emby / Immich layouts",
   },
   {
     title: "Folders",
